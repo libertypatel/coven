@@ -1,0 +1,10 @@
+{
+  "name": "coven-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/coven",
+    "apps/haunted-house",
+    "apps/haunting"
+  ]
+}

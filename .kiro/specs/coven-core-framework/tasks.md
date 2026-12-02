@@ -6,26 +6,26 @@ Build the `packages/coven` TypeScript library in layers: workspace scaffolding f
 
 ## Tasks
 
-- [ ] 1. Scaffold the npm workspaces repo
+- [x] 1. Scaffold the npm workspaces repo
   - Create root `package.json` declaring workspaces: `["packages/coven", "apps/haunted-house", "apps/haunting"]`
   - Create root `tsconfig.json` with `strict: true` and a `paths` entry mapping `@coven/coven` to `packages/coven/src/index.ts`
   - Create `packages/coven/package.json` with `name: "@coven/coven"`, a `main` entry pointing to `src/index.ts`, and `vitest` + `fast-check` + `openai` as dev/dependencies
   - Create `apps/haunted-house/package.json` and `apps/haunting/package.json`, each with `name`, `version`, and `@coven/coven` in `dependencies`
   - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5_
 
-- [ ] 2. Define shared types and error classes
-  - [ ] 2.1 Create `packages/coven/src/types.ts`
+- [x] 2. Define shared types and error classes
+  - [x] 2.1 Create `packages/coven/src/types.ts`
     - Write `Message`, `Vote`, `VoteResult` interfaces
     - Write the `CovenEvent` discriminated union (`AgentThinkingEvent`, `AgentMessageEvent`, `VoteCastEvent`, `VoteResultEvent`, `ErrorEvent`) with `type`, `timestamp`, and `payload` fields
     - Write the `ChatProvider` interface with `chat(systemPrompt, messages): Promise<string>`
     - Write `EventType` and `EventCallback` type aliases
     - _Requirements: 1.3, 2.2, 4.4, 5.1, 5.2_
-  - [ ] 2.2 Create `packages/coven/src/errors.ts`
+  - [x] 2.2 Create `packages/coven/src/errors.ts`
     - Write `ConfigError`, `ApiError` (stores status + body), `NetworkError`, and `QueueExhaustedError` as named `Error` subclasses
     - _Requirements: 2.4, 2.5, 2.6, 2.8_
 
-- [ ] 3. Implement Agent
-  - [ ] 3.1 Create `packages/coven/src/agent.ts`
+- [x] 3. Implement Agent
+  - [x] 3.1 Create `packages/coven/src/agent.ts`
     - Implement `Agent` constructor validating `name` (1–256 chars) and `role` (1–2048 chars)
     - Implement `respond(messages)`: throw if `messages` is empty; call `provider.chat(this.role, messages)`; return result verbatim; propagate any provider error without wrapping
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6_
@@ -38,15 +38,15 @@ Build the `packages/coven` TypeScript library in layers: workspace scaffolding f
     - Successful response generation, LLM_Provider error propagation (same error object), correct system prompt forwarded to provider
     - _Requirements: 7.1_
 
-- [ ] 4. Implement LLMProvider and MockProvider
-  - [ ] 4.1 Create `packages/coven/src/llm-provider.ts`
+- [x] 4. Implement LLMProvider and MockProvider
+  - [x] 4.1 Create `packages/coven/src/llm-provider.ts`
     - Implement `LLMProvider` constructor reading `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`; throw `ConfigError` naming any absent variable
     - Implement `chat()`: POST to `${LLM_BASE_URL}/chat/completions` via the `openai` package with a 30-second timeout; return `choices[0].message.content`; throw `ApiError` on 4xx/5xx; throw `NetworkError` on timeout or connection failure
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6_
   - [ ]* 4.2 Write unit tests for LLMProvider (`packages/coven/src/__tests__/llm-provider.test.ts`)
     - Missing env var throws `ConfigError` before any network call; successful response parsing; `ApiError` on 4xx/5xx; `NetworkError` on timeout
     - _Requirements: 7.2_
-  - [ ] 4.3 Create `packages/coven/src/mock-provider.ts`
+  - [x] 4.3 Create `packages/coven/src/mock-provider.ts`
     - Implement `MockProvider` storing responses as a queue; each `chat()` call shifts and returns the front item; throw `QueueExhaustedError` when queue is empty; never make network calls
     - _Requirements: 2.7, 2.8_
   - [ ]* 4.4 Write property tests for MockProvider (`packages/coven/src/__tests__/mock-provider.test.ts`)
@@ -58,8 +58,8 @@ Build the `packages/coven` TypeScript library in layers: workspace scaffolding f
     - Scripted response delivery in order, `QueueExhaustedError` on exhaustion
     - _Requirements: 7.3_
 
-- [ ] 5. Implement EventLog and EventEmitter
-  - [ ] 5.1 Create `packages/coven/src/event-log.ts`
+- [x] 5. Implement EventLog and EventEmitter
+  - [x] 5.1 Create `packages/coven/src/event-log.ts`
     - Implement `EventLog` with an internal `CovenEvent[]` array
     - `append(event)` stores a deep copy of the event
     - `getAll()` returns a new array of deep-copied events
@@ -70,7 +70,7 @@ Build the `packages/coven` TypeScript library in layers: workspace scaffolding f
   - [ ]* 5.3 Write unit tests for EventLog (same file)
     - Emission order, array immutability, element deep-copy immutability, correct event types
     - _Requirements: 7.6_
-  - [ ] 5.4 Create `packages/coven/src/event-emitter.ts`
+  - [x] 5.4 Create `packages/coven/src/event-emitter.ts`
     - Implement `_emit(event)`: append to `EventLog`, invoke typed callbacks in insertion order, then catch-all callbacks in insertion order
     - On callback throw: catch error, emit a new `error` event (skipping the failing callback's own registration), continue remaining callbacks
     - Implement `on(eventType, callback)`: store in `Map<string, Set<callback>>`; duplicate `(type, callback)` pairs are no-ops
@@ -85,11 +85,11 @@ Build the `packages/coven` TypeScript library in layers: workspace scaffolding f
     - Typed subscription, catch-all subscription, unsubscribe, callback error isolation
     - _Requirements: 7.7_
 
-- [ ] 6. Checkpoint — verify types, errors, Agent, providers, EventLog, and EventEmitter compile and their tests pass
+- [x] 6. Checkpoint — verify types, errors, Agent, providers, EventLog, and EventEmitter compile and their tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 7. Implement Coven
-  - [ ] 7.1 Create `packages/coven/src/coven.ts` — constructor and `run()`
+- [x] 7. Implement Coven
+  - [x] 7.1 Create `packages/coven/src/coven.ts` — constructor and `run()`
     - Throw if `agents` is empty
     - Throw if `turns` < 1 or non-integer
     - `run(turns)`: loop `turns` times; for each agent in registration order: emit `agent-thinking`, call `agent.respond(sharedMemory)`, emit `agent-message`, append response to `sharedMemory`; on agent error: emit `error` event and re-throw; return final `sharedMemory`
@@ -103,7 +103,7 @@ Build the `packages/coven` TypeScript library in layers: workspace scaffolding f
   - [ ]* 7.3 Write unit tests for `run()` (same file)
     - Round-robin order, SharedMemory accumulation, invalid turn count error, agent error propagation
     - _Requirements: 7.4_
-  - [ ] 7.4 Add `vote()` to `packages/coven/src/coven.ts`
+  - [x] 7.4 Add `vote()` to `packages/coven/src/coven.ts`
     - Throw immediately if `proposal` is null, undefined, or empty without calling any agent
     - For each agent: call `respond()` with the proposal; parse response for "approve" (case-insensitive substring); a thrown error counts as reject; emit `vote-cast` per agent
     - Determine `VoteResult`: approved if strictly more than half votes are approve; emit `vote-result`; return `VoteResult`
@@ -116,16 +116,16 @@ Build the `packages/coven` TypeScript library in layers: workspace scaffolding f
   - [ ]* 7.6 Write unit tests for `vote()` (same file)
     - Approve majority, reject majority, tied vote (reject), null/empty proposal guard, agent failure counts as reject
     - _Requirements: 7.5_
-  - [ ] 7.7 Add `on()`, `off()`, and `getLog()` to `packages/coven/src/coven.ts`
+  - [x] 7.7 Add `on()`, `off()`, and `getLog()` to `packages/coven/src/coven.ts`
     - Delegate `on()` and `off()` to the internal `EventEmitter`
     - `getLog()` delegates to `EventLog.getAll()`
     - _Requirements: 5.4, 5.6, 6.1, 6.2, 6.3, 6.4_
 
-- [ ] 8. Create public entry point
+- [x] 8. Create public entry point
   - Create `packages/coven/src/index.ts` re-exporting `Agent`, `LLMProvider`, `MockProvider`, `Coven`, all types from `types.ts`, and all error classes from `errors.ts`
   - _Requirements: 8.2_
 
-- [ ] 9. Final checkpoint — all tests pass and package is ready
+- [x] 9. Final checkpoint — all tests pass and package is ready
   - Run `vitest --run` inside `packages/coven` and confirm all tests pass. Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

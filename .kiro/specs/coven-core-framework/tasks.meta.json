@@ -1,0 +1,278 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Scaffold the npm workspaces repo": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796196838537
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796196849779
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197314920
+      }
+    ],
+    "2.1 Create `packages/coven/src/types.ts`": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796196839226
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197317031
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197368862
+      }
+    ],
+    "2.2 Create `packages/coven/src/errors.ts`": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796196839663
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197320823
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197370781
+      }
+    ],
+    "3.1 Create `packages/coven/src/agent.ts`": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796196839971
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197374016
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197797530
+      }
+    ],
+    "4.1 Create `packages/coven/src/llm-provider.ts`": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796196840157
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197376294
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197799970
+      }
+    ],
+    "4.3 Create `packages/coven/src/mock-provider.ts`": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796196840786
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197378496
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197801915
+      }
+    ],
+    "5.1 Create `packages/coven/src/event-log.ts`": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796196841495
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197380767
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197804116
+      }
+    ],
+    "5.4 Create `packages/coven/src/event-emitter.ts`": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796196841631
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197382580
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197806527
+      }
+    ],
+    "6. Checkpoint — verify types, errors, Agent, providers, EventLog, and EventEmitter compile and their tests pass": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796196841746
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197816967
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197971489
+      }
+    ],
+    "7.1 Create `packages/coven/src/coven.ts` — constructor and `run()`": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796196841911
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197978111
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796198032442
+      }
+    ],
+    "7.4 Add `vote()` to `packages/coven/src/coven.ts`": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796196842030
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796198036849
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796198093138
+      }
+    ],
+    "7.7 Add `on()`, `off()`, and `getLog()` to `packages/coven/src/coven.ts`": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796196842147
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796198097913
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796198120056
+      }
+    ],
+    "8. Create public entry point": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796196842280
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796198124730
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796198149724
+      }
+    ],
+    "9. Final checkpoint — all tests pass and package is ready": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796196842444
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796198154446
+      },
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796198668149
+      }
+    ],
+    "2. Define shared types and error classes": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197371241
+      }
+    ],
+    "3. Implement Agent": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197798099
+      }
+    ],
+    "4. Implement LLMProvider and MockProvider": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197802114
+      }
+    ],
+    "5. Implement EventLog and EventEmitter": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796197806690
+      }
+    ],
+    "7. Implement Coven": [
+      {
+        "executionId": "f9d1d5e7-8442-4cc6-999f-96cd77811b3d",
+        "chatSessionId": "sess_9c5808d3-c0a2-4afb-9e69-a89d66318b8c",
+        "timestamp": 1796198120301
+      }
+    ]
+  }
+}
