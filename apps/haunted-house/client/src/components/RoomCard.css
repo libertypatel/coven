@@ -1,0 +1,104 @@
+.room-card {
+  background: linear-gradient(135deg, #2d2d44 0%, #3a3a52 100%);
+  border: 2px solid #4a4a6a;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.room-card:hover {
+  border-color: #6a6a8a;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7);
+  transform: translateY(-2px);
+}
+
+.room-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.room-filename {
+  font-size: 16px;
+  font-weight: 600;
+  color: #e8e8ff;
+  margin: 0;
+  word-break: break-word;
+}
+
+.ghost-button {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+  min-width: 32px;
+  min-height: 32px;
+  flex-shrink: 0;
+}
+
+.ghost-button:hover {
+  transform: scale(1.15);
+}
+
+.ghost-button:active {
+  transform: scale(0.95);
+}
+
+.room-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.room-stat {
+  font-size: 13px;
+  color: #b8b8d0;
+  margin: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.stat-label {
+  font-weight: 600;
+  color: #c8c8e0;
+  min-width: 70px;
+}
+
+.room-card-footer {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.replay-button {
+  flex: 1;
+  padding: 8px 12px;
+  background: rgba(100, 150, 255, 0.2);
+  border: 1px solid rgba(100, 150, 255, 0.5);
+  color: #a8c8ff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.replay-button:hover {
+  background: rgba(100, 150, 255, 0.35);
+  border-color: rgba(100, 150, 255, 0.7);
+  color: #d8e8ff;
+}
+
+.replay-button:active {
+  background: rgba(100, 150, 255, 0.15);
+}
