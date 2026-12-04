@@ -1,0 +1,20 @@
+body { margin: 0; background: #0d0b14; color: #d9d2e9; font-family: Georgia, serif; }
+.app { display: flex; gap: 1rem; padding: 1rem; min-height: 100vh; box-sizing: border-box; }
+main { flex: 2; max-width: 640px; }
+h1 { color: #b48ead; letter-spacing: 0.1em; }
+.room-tracker ul { display: flex; gap: 1rem; list-style: none; padding: 0; }
+.room-tracker li { color: #777; }
+.room-tracker li.solved { color: #a3be8c; }
+.story p { background: #1a1626; padding: 0.6rem; border-radius: 6px; }
+.story em { color: #b48ead; }
+.vote.approve { color: #a3be8c; }
+.vote.reject { color: #bf616a; }
+.escape { color: #ebcb8b; font-size: 1.2rem; }
+.error { color: #bf616a; }
+.answer-form { display: flex; gap: 0.5rem; margin: 1rem 0; }
+.answer-form input { flex: 1; padding: 0.5rem; background: #1a1626; color: inherit; border: 1px solid #4c3f6b; }
+button { background: #4c3f6b; color: #fff; border: 0; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+.seance-log { flex: 1; background: #120f1c; border: 1px solid #4c3f6b; padding: 0.75rem; max-height: 90vh; overflow-y: auto; }
+.seance-log .entry { font-size: 0.85rem; padding: 0.25rem 0; border-bottom: 1px solid #231d33; }
+.seance-log .lost { color: #bf616a; }
