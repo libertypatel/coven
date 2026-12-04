@@ -11,9 +11,11 @@ interface Props {
 export function ReplayControls({ canReplay, active, currentIndex, total, onReplay, onNext, onStop }: Props) {
   if (!active) {
     return (
-      <button type="button" onClick={onReplay} disabled={!canReplay}>
-        Replay last turn
-      </button>
+      <div className="replay-controls">
+        <button type="button" className="secondary" onClick={onReplay} disabled={!canReplay}>
+          ⟲ Replay last turn
+        </button>
+      </div>
     );
   }
   const done = currentIndex >= total - 1;
@@ -22,8 +24,8 @@ export function ReplayControls({ canReplay, active, currentIndex, total, onRepla
       <button type="button" onClick={onNext} disabled={done}>
         Next
       </button>
-      <span role="status">{done ? 'Replay complete' : `${currentIndex + 1} / ${total}`}</span>
-      <button type="button" onClick={onStop}>
+      <span role="status" className="replay-status">{done ? 'Replay complete' : `${currentIndex + 1} / ${total}`}</span>
+      <button type="button" className="secondary" onClick={onStop}>
         Back to live
       </button>
     </div>

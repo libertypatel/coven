@@ -1,4 +1,5 @@
 import { CovenEvent } from '../api/game-server';
+import { agentMeta } from '../ui/agents';
 
 function describe(e: CovenEvent): string | null {
   const p = e.payload ?? {};
@@ -19,6 +20,11 @@ function describe(e: CovenEvent): string | null {
   }
 }
 
+function timeOf(e: CovenEvent): string {
+  const d = e.timestamp ? new Date(e.timestamp) : null;
+  return d && !isNaN(d.getTime()) ? d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '';
+}
+
 interface Props {
   events: CovenEvent[];
   connectionLost: boolean;
@@ -26,6 +32,7 @@ interface Props {
 }
 
 export function SeanceLog({ events, connectionLost, replaying = false }: Props) {
+  const last = events.length - 1;
   return (
     <aside className="seance-log" aria-label="Séance log">
       <h2>Séance Log{replaying ? ' (replay)' : ''}</h2>
@@ -37,11 +44,15 @@ export function SeanceLog({ events, connectionLost, replaying = false }: Props) 
       <div role="log" aria-live="polite">
         {events.map((e, i) => {
           const text = describe(e);
-          return text ? (
-            <div key={i} className={`entry ${e.type}`}>
-              {text}
+          if (!text) return null;
+          const meta = agentMeta(String(e.payload?.agentId ?? ''));
+          return (
+            <div key={i} className={`entry ${e.type} ${meta.cls}${i === last ? ' newest' : ''}`}>
+              <span className="dot" aria-hidden="true" />
+              <span className="entry-text">{text}</span>
+              <time className="entry-time">{timeOf(e)}</time>
             </div>
-          ) : null;
+          );
         })}
       </div>
     </aside>

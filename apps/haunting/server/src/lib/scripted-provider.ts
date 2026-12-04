@@ -1,5 +1,5 @@
 import type { ChatProvider, Message } from '@coven/coven';
-import { ROOMS } from './rooms';
+import { ROOMS, type Room } from './rooms';
 
 export type RoomId = 1 | 2 | 3;
 export type AgentId = 'Game_Master' | 'Ghost' | 'Puzzle_Checker';
@@ -30,7 +30,11 @@ function scriptText(k: ScriptKey): string {
   switch (k.agent) {
     case 'Game_Master':
       if (k.outcome === 'start') return `${room.description} ${room.riddle}`;
-      if (k.outcome === 'correct') return `The spirits stir. Room ${k.room} gives way and the next door creaks open.`;
+      if (k.outcome === 'correct') {
+        const next = (ROOMS as readonly Room[])[k.room];
+        const intro = `The spirits stir. Room ${k.room} gives way and the next door creaks open.`;
+        return next ? `${intro} ${next.description} ${next.riddle}` : intro;
+      }
       if (k.outcome === 'final') return 'The gate swings wide. You stumble into the night air. You have escaped the haunting!';
       return 'Nothing happens. The room stays sealed, and the shadows seem to laugh.';
     case 'Ghost':
