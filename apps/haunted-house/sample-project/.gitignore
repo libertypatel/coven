@@ -1,0 +1,4 @@
+# Temporary files created during exorcism runs
+*.temp.ts
+*.temp.test.ts
+*.apply

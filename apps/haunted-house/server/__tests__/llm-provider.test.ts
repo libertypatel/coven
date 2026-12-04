@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { initializeLLMProvider, getLLMProvider } from '../src/lib/llm-provider';
+import { initializeLLMProvider, getLLMProvider, resetLLMProvider } from '../src/lib/llm-provider';
 import { LLMProvider, MockProvider, ChatProvider } from '@coven/coven';
 
 // Store original environment variables
@@ -7,8 +7,8 @@ const originalEnv = { ...process.env };
 
 describe('LLM Provider Selection', () => {
   beforeEach(() => {
-    // Clear modules to reset singleton state
-    vi.resetModules();
+    // Reset singleton state so each test starts with an uninitialized provider
+    resetLLMProvider();
     // Reset environment to original
     process.env = { ...originalEnv };
   });
@@ -16,7 +16,7 @@ describe('LLM Provider Selection', () => {
   afterEach(() => {
     // Restore original environment
     process.env = { ...originalEnv };
-    vi.resetModules();
+    resetLLMProvider();
   });
 
   describe('initializeLLMProvider', () => {
@@ -53,7 +53,7 @@ describe('LLM Provider Selection', () => {
 
       initializeLLMProvider();
 
-      expect(consoleSpy).toHaveBeenCalledWith('Using MockProvider for LLM calls');
+      expect(consoleSpy).toHaveBeenCalledWith(expect.stringMatching(/^Using MockProvider for LLM calls/));
 
       consoleSpy.mockRestore();
     });
@@ -67,7 +67,7 @@ describe('LLM Provider Selection', () => {
 
       initializeLLMProvider();
 
-      expect(consoleSpy).toHaveBeenCalledWith('Using LLMProvider for LLM calls');
+      expect(consoleSpy).toHaveBeenCalledWith(expect.stringMatching(/^Using LLMProvider for LLM calls/));
 
       consoleSpy.mockRestore();
     });
@@ -85,7 +85,7 @@ describe('LLM Provider Selection', () => {
 
       expect(provider).toBeInstanceOf(MockProvider);
       expect(warnSpy).toHaveBeenCalled();
-      expect(consoleSpy).toHaveBeenCalledWith('Using MockProvider for LLM calls');
+      expect(consoleSpy).toHaveBeenCalledWith(expect.stringMatching(/^Using MockProvider for LLM calls/));
 
       consoleSpy.mockRestore();
       warnSpy.mockRestore();
@@ -105,6 +105,41 @@ describe('LLM Provider Selection', () => {
         expect.any(String)
       );
 
+      warnSpy.mockRestore();
+    });
+  });
+
+  describe('startup log output', () => {
+    it('logs exactly one provider line, without the API key, with model and base URL', () => {
+      process.env.LLM_API_KEY = 'super-secret-key';
+      process.env.LLM_BASE_URL = 'https://api.example.com/v1';
+      process.env.LLM_MODEL = 'my-model';
+      const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+      const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      initializeLLMProvider();
+      const lines = [...logSpy.mock.calls, ...warnSpy.mock.calls].map((c) => c.join(' '));
+      expect(lines).toHaveLength(1);
+      expect(lines[0]).toContain('Using LLMProvider for LLM calls');
+      expect(lines[0]).toContain('my-model');
+      expect(lines[0]).toContain('https://api.example.com/v1');
+      expect(lines.join('\n')).not.toContain('super-secret-key');
+      logSpy.mockRestore();
+      warnSpy.mockRestore();
+    });
+
+    it('does not claim LLMProvider and does not leak the key when config is incomplete', () => {
+      process.env.LLM_API_KEY = 'super-secret-key';
+      delete process.env.LLM_BASE_URL;
+      process.env.LLM_MODEL = 'my-model';
+      const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+      const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      initializeLLMProvider();
+      const out = [...logSpy.mock.calls, ...warnSpy.mock.calls].map((c) => c.join(' ')).join('\n');
+      expect(out).not.toContain('Using LLMProvider');
+      expect(out).toContain('LLM_BASE_URL');
+      expect(out).toContain('Using MockProvider');
+      expect(out).not.toContain('super-secret-key');
+      logSpy.mockRestore();
       warnSpy.mockRestore();
     });
   });
@@ -172,7 +207,7 @@ describe('LLM Provider Selection', () => {
       const provider = initializeLLMProvider();
 
       expect(provider).toBeInstanceOf(MockProvider);
-      expect(consoleSpy).toHaveBeenCalledWith('Using MockProvider for LLM calls');
+      expect(consoleSpy).toHaveBeenCalledWith(expect.stringMatching(/^Using MockProvider for LLM calls/));
 
       consoleSpy.mockRestore();
     });
@@ -187,7 +222,7 @@ describe('LLM Provider Selection', () => {
       const provider = initializeLLMProvider();
 
       expect(provider).toBeInstanceOf(LLMProvider);
-      expect(consoleSpy).toHaveBeenCalledWith('Using LLMProvider for LLM calls');
+      expect(consoleSpy).toHaveBeenCalledWith(expect.stringMatching(/^Using LLMProvider for LLM calls/));
 
       consoleSpy.mockRestore();
     });

@@ -87,7 +87,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write unit tests with sample code snippets demonstrating correct tokenization
   - _Requirements: 2.3_
 
-- [-] 3.3 Implement GET /rooms endpoint (without test status)
+- [x] 3.3 Implement GET /rooms endpoint (without test status)
   - Create `server/routes/rooms.ts` with endpoint that:
     - Scans `sample-project/src/` for all `.ts` files (excluding `__tests__/`)
     - For each file, computes `lineCount` and `complexityScore`
@@ -97,7 +97,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write unit tests for Room object generation
   - _Requirements: 2.1, 2.7_
 
-- [~] 3.4 Integrate Vitest JSON parser
+- [x] 3.4 Integrate Vitest JSON parser
   - Create `server/lib/test-runner.ts` with function `runVitest(): Promise<{ failingTestFiles: string[] }>`
   - Run Vitest with `--reporter=json` flag and capture JSON output
   - Parse JSON output to extract test file results
@@ -107,7 +107,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write unit tests with sample JSON output
   - _Requirements: 2.4_
 
-- [~] 3.5 Implement ghost mapping (hasGhost field)
+- [x] 3.5 Implement ghost mapping (hasGhost field)
   - Extend GET /rooms to call `runVitest()` and map failing test files to source files
   - For each failing test file (e.g., `utility3.test.ts`), strip `.test.ts` and match to source file (e.g., `utility3.ts`)
   - Set `hasGhost: true` for matched files, `hasGhost: false` for all others
@@ -116,7 +116,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write integration tests verifying correct ghost mapping
   - _Requirements: 2.5, 2.6_
 
-- [~] 3.6 Add error handling to GET /rooms
+- [x] 3.6 Add error handling to GET /rooms
   - Return HTTP 500 if Vitest JSON parsing fails with clear error message
   - Return HTTP 500 if Vitest process fails to spawn or exits with OS error
   - Log detailed errors server-side; return generic errors to client
@@ -125,7 +125,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
 
 ### 4. Scanner Server: MockProvider & LLM Integration
 
-- [ ] 4.1 Implement LLM provider selection logic
+- [x] 4.1 Implement LLM provider selection logic
   - Create `server/lib/llm-provider.ts` module that:
     - Checks `process.env.LLM_API_KEY` on startup
     - If set, imports and returns `LLMProvider` from `packages/coven`
@@ -135,7 +135,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write unit tests with mocked environment variables
   - _Requirements: 7.1, 7.4, 7.5_
 
-- [~] 4.2 Create MockProvider response scripts
+- [x] 4.2 Create MockProvider response scripts
   - Create `server/lib/mock-responses.ts` with scripted responses for three planted bugs
   - Define responses for `utility3.ts`, `utility5.ts`, `utility6.ts` with:
     - Diagnoser: Clear explanation of the bug in that file
@@ -146,7 +146,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write unit tests verifying response availability for each file
   - _Requirements: 7.2_
 
-- [~] 4.3 Integrate MockProvider into Coven initialization
+- [x] 4.3 Integrate MockProvider into Coven initialization
   - Modify exorcism orchestration to use provider from `llm-provider.ts` module
   - Verify that Coven agents receive responses from MockProvider when active
   - Write integration test: exorcism with MockProvider for one planted bug file
@@ -155,7 +155,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
 
 ### 5. Scanner Server: Exorcism Orchestration
 
-- [~] 5.1 Implement POST /exorcise/:filename endpoint (skeleton)
+- [x] 5.1 Implement POST /exorcise/:filename endpoint (skeleton)
   - Create `server/routes/exorcise.ts` with POST handler
   - Validate `:filename` against list of Sample Project source files
   - Return HTTP 404 if filename does not exist
@@ -164,7 +164,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write unit tests for validation logic
   - _Requirements: 4.1, 4.11_
 
-- [~] 5.2 Implement Coven instance creation
+- [x] 5.2 Implement Coven instance creation
   - Create `server/lib/exorcism.ts` module with function `createCovenInstance(filename: string, sourceCode: string): Coven`
   - Define three agent objects with role instructions:
     - **Diagnoser**: "You are a debugging expert. Analyze the provided source file and identify the logical bug it contains. Explain the error clearly."
@@ -175,7 +175,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write unit tests verifying Coven construction
   - _Requirements: 4.2, 4.3, 4.4, 4.5_
 
-- [~] 5.3 Implement Coven.run() orchestration
+- [x] 5.3 Implement Coven.run() orchestration
   - Add function `runExorcism(coven: Coven, turns: number = 3): Promise<Coven>`
   - Call `coven.run(turns)` to orchestrate agent turns
   - Capture and store events emitted during run via event listener
@@ -184,7 +184,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write integration test: mock agents respond and Fixer response is extracted
   - _Requirements: 4.2, 4.6_
 
-- [~] 5.4 Implement Temp_Copy creation and testing
+- [x] 5.4 Implement Temp_Copy creation and testing
   - Add function `testProposedFix(filename: string, proposedContent: string): Promise<boolean>`
   - Create temporary file at `sample-project/src/.[filename].temp.ts`
   - Write proposed content to temporary file
@@ -195,7 +195,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write unit tests with mocked file operations
   - _Requirements: 4.6, 4.7, 4.8_
 
-- [~] 5.5 Implement Coven.vote() and file overwrite logic
+- [x] 5.5 Implement Coven.vote() and file overwrite logic
   - Add function `applyVote(filename: string, proposed: string, voteResult: VoteResult): Promise<void>`
   - If `voteResult.decision === 'approved'`:
     - Overwrite original source file with proposed content
@@ -207,7 +207,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write unit tests for both outcomes
   - _Requirements: 4.9, 4.10_
 
-- [~] 5.6 Wire exorcism workflow into POST /exorcise/:filename
+- [x] 5.6 Wire exorcism workflow into POST /exorcise/:filename
   - In POST handler:
     1. Read source file content
     2. Create Coven instance
@@ -220,7 +220,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
 
 ### 6. Scanner Server: Event Streaming (SSE)
 
-- [~] 6.1 Implement SSE connection management
+- [x] 6.1 Implement SSE connection management
   - Create `server/lib/event-stream.ts` module to manage active SSE streams
   - Export class `EventStreamManager` with methods:
     - `subscribeToExorcism(filename: string, res: Response): void` — Register client for SSE
@@ -231,16 +231,16 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write unit tests for subscription lifecycle
   - _Requirements: 5.1, 5.2_
 
-- [~] 6.2 Implement GET /exorcise/:filename/events SSE endpoint
+- [x] 6.2 Implement GET /exorcise/:filename/events SSE endpoint
   - Create `server/routes/events.ts` with GET handler
   - Set response headers: `Content-Type: text/event-stream`, disable buffering
-  - Validate that an exorcism is active for the filename (or return HTTP 404)
+  - Accept the connection for any valid filename, even if no exorcism is active
   - Subscribe response to EventStreamManager
-  - Add error handler: if no active exorcism, respond with HTTP 404
+  - Add error handler for unexpected failures
   - Write unit tests for header setup and subscription
   - _Requirements: 5.1_
 
-- [~] 6.3 Connect Coven events to SSE broadcast
+- [x] 6.3 Connect Coven events to SSE broadcast
   - Modify exorcism workflow to subscribe to Coven event emitter
   - For each event emitted (agent-thinking, agent-message, vote-cast, vote-result, error):
     - Broadcast event via EventStreamManager.broadcastEvent()
@@ -248,7 +248,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write integration test: exorcism with mock client listening to events
   - _Requirements: 5.2_
 
-- [~] 6.4 Implement done signal with final hasGhost
+- [x] 6.4 Implement done signal with final hasGhost
   - After `coven.vote()` resolves, send final SSE event:
     - `event: done`
     - `data: { "hasGhost": true | false }`
@@ -257,17 +257,17 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write unit tests for done signal formatting
   - _Requirements: 5.4_
 
-- [~] 6.5 Add SSE connection error handling
+- [x] 6.5 Add SSE connection error handling
   - Handle client disconnect mid-exorcism: exorcism continues to completion, log is stored
   - Handle connection established after exorcism started: only stream new events (no replay)
-  - If no active exorcism for filename: respond with HTTP 404
+  - If no active exorcism for filename: still accept the connection (no 404)
   - If SSE connection errors: catch and log, close stream gracefully
   - Write unit tests for error scenarios
   - _Requirements: 5.9, 5.10, 5.11_
 
 ### 7. Scanner Server: Replay System
 
-- [~] 7.1 Implement replay log storage
+- [x] 7.1 Implement replay log storage
   - Create `server/lib/replay-storage.ts` module
   - Export class `ReplayStorage` with methods:
     - `storeLog(filename: string, events: CovenEvent[]): void`
@@ -277,14 +277,14 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write unit tests for storage and retrieval
   - _Requirements: 6.1_
 
-- [~] 7.2 Integrate log storage into exorcism workflow
+- [x] 7.2 Integrate log storage into exorcism workflow
   - Modify POST /exorcise/:filename to store log after vote resolves
   - Call `coven.getLog()` to retrieve full event log
   - Store via `replayStorage.storeLog(filename, log)`
   - Write integration test: exorcism completes and log is stored
   - _Requirements: 6.1_
 
-- [~] 7.3 Implement GET /exorcise/:filename/log endpoint
+- [x] 7.3 Implement GET /exorcise/:filename/log endpoint
   - Create `server/routes/replay.ts` with GET handler
   - Retrieve log via `replayStorage.getLog(filename)`
   - If log exists, respond with HTTP 200 and JSON array of events
@@ -294,7 +294,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
 
 ### 8. Mansion Map: React Setup & Grid
 
-- [-] 8.1 Create React component structure
+- [x] 8.1 Create React component structure
   - Create `client/src/App.tsx` with main layout
   - Create `client/src/components/MansionGrid.tsx` for room grid
   - Create `client/src/components/RoomCard.tsx` for individual room
@@ -304,7 +304,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Set up basic CSS/Tailwind styling for spooky dark theme
   - _Requirements: 3.1_
 
-- [~] 8.2 Implement useRooms hook and GET /rooms integration
+- [x] 8.2 Implement useRooms hook and GET /rooms integration
   - Create `useRooms()` custom hook that:
     - Fetches room list from `GET /rooms` on component mount
     - Handles loading state (show spinner)
@@ -315,7 +315,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write integration test: hook fetches and displays rooms
   - _Requirements: 3.1, 3.7, 3.8_
 
-- [~] 8.3 Implement complexity-based brightness scaling
+- [x] 8.3 Implement complexity-based brightness scaling
   - Create function `calculateBrightness(complexityScore: number, minScore: number, maxScore: number): number`
   - If minScore === maxScore, return 100% (full brightness)
   - Linear interpolation: minScore → 100%, maxScore → 10%
@@ -323,7 +323,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write unit tests with various score ranges
   - _Requirements: 3.2, 3.3_
 
-- [~] 8.4 Implement RoomCard component with ghost indicator
+- [x] 8.4 Implement RoomCard component with ghost indicator
   - Render Room card with:
     - Filename as title
     - Line count and complexity score displayed
@@ -335,7 +335,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write component tests: render with/without ghost
   - _Requirements: 3.4, 3.5, 3.6_
 
-- [~] 8.5 Implement MansionGrid component
+- [x] 8.5 Implement MansionGrid component
   - Render grid of RoomCards from useRooms hook
   - Minimum 2 columns, responsive layout
   - Show loading spinner while fetching
@@ -346,7 +346,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
 
 ### 9. Mansion Map: Exorcism Trigger & Live Events
 
-- [~] 9.1 Implement RoomCard click handler for exorcism
+- [x] 9.1 Implement RoomCard click handler for exorcism
   - Add click handler to ghost indicator
   - On click, disable ghost indicator (show loading state)
   - Trigger POST /exorcise/:filename request
@@ -354,17 +354,17 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write component tests for click handling
   - _Requirements: 4.1_
 
-- [~] 9.2 Implement SSE event listener
+- [x] 9.2 Implement SSE event listener
   - Create hook `useSSEEvents(filename: string | null)`
   - If filename is set, open EventSource to `GET /exorcise/:filename/events`
   - On SSE message, parse and store event in hook state
   - On "done" event, close EventSource and update Room's `hasGhost`
-  - On error (no active exorcism), display error message
+  - On connection error, display error message
   - Return `{ events, isListening, error }`
   - Write unit tests for event subscription
   - _Requirements: 5.1, 5.2_
 
-- [~] 9.3 Implement SeanceLog component for real-time display
+- [x] 9.3 Implement SeanceLog component for real-time display
   - Display events from `useSSEEvents` hook in scrollable panel
   - For each event type, render appropriate content:
     - `agent-thinking`: "Agent [name] is thinking…"
@@ -376,7 +376,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write component tests for event rendering
   - _Requirements: 5.5, 5.6, 5.7_
 
-- [~] 9.4 Implement done signal handling
+- [x] 9.4 Implement done signal handling
   - When `done` event received in useSSEEvents:
     - Extract `hasGhost` from event data
     - Close EventSource
@@ -387,9 +387,9 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write integration test: mock SSE done signal updates room
   - _Requirements: 5.8, 5.4_
 
-- [~] 9.5 Add error handling for exorcism failures
+- [x] 9.5 Add error handling for exorcism failures
   - If POST /exorcise fails (HTTP error), display error message in SeanceLog
-  - If SSE connection fails (no active exorcism), display error message
+  - If SSE connection fails, display a generic connection error message
   - If Vitest error during exorcism, display error event in SeanceLog
   - Log server-side errors; show generic messages to user
   - Write component tests for error handling
@@ -397,7 +397,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
 
 ### 10. Mansion Map: Replay System
 
-- [~] 10.1 Add replay button to RoomCard
+- [x] 10.1 Add replay button to RoomCard
   - Determine if log exists for Room (requires prop from parent or query on mount)
   - If log exists, render "Replay" button on RoomCard
   - If no log, button is not rendered
@@ -405,7 +405,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write component tests: render replay button conditionally
   - _Requirements: 6.4_
 
-- [~] 10.2 Implement replay fetching and display
+- [x] 10.2 Implement replay fetching and display
   - Create hook `useReplay(filename: string | null)`
   - On fetch, GET /exorcise/:filename/log
   - If successful, store events array and set current event index to 0
@@ -415,7 +415,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write unit tests for fetch and error handling
   - _Requirements: 6.2, 6.5, 6.7_
 
-- [~] 10.3 Implement replay controls (Next button)
+- [x] 10.3 Implement replay controls (Next button)
   - Create ReplayControls component with "Next" button
   - Show current event number and total event count
   - On "Next" click, increment current event index
@@ -425,7 +425,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write component tests for button enable/disable logic
   - _Requirements: 6.8, 6.9_
 
-- [~] 10.4 Wire replay into Mansion Map
+- [x] 10.4 Wire replay into Mansion Map
   - Add state to track active replay (filename or null)
   - On "Replay" button click from RoomCard, set active filename
   - Switch SeanceLog to replay mode (display useReplay events instead of SSE)
@@ -436,7 +436,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
 
 ### 11. Integration & Error Handling
 
-- [~] 11.1 Test full exorcism workflow with MockProvider (no API key)
+- [x] 11.1 Test full exorcism workflow with MockProvider (no API key)
   - Set up environment without LLM_API_KEY
   - Start Scanner Server (verify MockProvider is active)
   - Start Mansion Map
@@ -449,7 +449,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Verify no errors; flow completes successfully
   - _Requirements: 7.3, All_
 
-- [~] 11.2 Test reset script functionality
+- [x] 11.2 Test reset script functionality
   - Run exorcism to fix a file
   - Verify file is modified
   - Run `bash sample-project/reset.sh`
@@ -457,15 +457,15 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Run `npm test` in sample project; verify 3 failing again
   - _Requirements: 1.5, 1.6_
 
-- [~] 11.3 Test server error scenarios
+- [x] 11.3 Test server error scenarios
   - Simulate Vitest JSON parse failure → verify GET /rooms returns HTTP 500
   - Simulate invalid filename in POST /exorcise → verify HTTP 404
-  - Simulate SSE connection when no active exorcism → verify HTTP 404
+  - Simulate SSE connection when no active exorcism → verify connection is accepted (no 404)
   - Simulate replay log request for non-existent file → verify HTTP 404
   - Write integration tests for all error codes
   - _Requirements: 2.4, 2.8, 4.11, 5.10, 6.3_
 
-- [~] 11.4 Test frontend error display
+- [x] 11.4 Test frontend error display
   - Simulate server error responses (500, 404)
   - Verify error messages display clearly in UI (plain text, readable)
   - Verify no Room cards render when GET /rooms fails
@@ -474,7 +474,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Write component tests for error boundaries
   - _Requirements: 3.7, 5.4_
 
-- [~] 11.5 Verify accessibility & contrast
+- [x] 11.5 Verify accessibility & contrast
   - Check all functional labels for readability
   - Verify text contrast ratio ≥ 4.5:1 against backgrounds
   - Test with browser DevTools accessibility checker
@@ -484,7 +484,7 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
 
 ### 12. Final Validation & Demo Readiness
 
-- [~] 12.1 End-to-end demo walkthrough
+- [x] 12.1 End-to-end demo walkthrough
   - Load Mansion Map in browser
   - Verify grid displays 6 rooms with correct line counts and complexity scores
   - Verify 3 ghosts appear (buggy files)
@@ -499,20 +499,20 @@ MockProvider is prioritized to ensure the demo works without an LLM API key. The
   - Verify full flow works without LLM API key
   - _Requirements: All_
 
-- [~] 12.2 Verify startup logging and configuration
+- [x] 12.2 Verify startup logging and configuration
   - Start server without LLM_API_KEY; verify log message indicates MockProvider
   - Start server with LLM_API_KEY set; verify log message indicates LLMProvider
   - Verify .env.example documents all required variables
   - Create README with setup instructions and environment variable reference
   - _Requirements: 7.4, 7.5_
 
-- [~] 12.3 Clean up temporary files and debug logs
+- [x] 12.3 Clean up temporary files and debug logs
   - Verify no `.temp.ts` files left in sample-project/src/ after exorcism
   - Remove any console.log debug statements from production code
   - Verify build succeeds without warnings
   - _Requirements: 5.4_
 
-- [~] 12.4 Prepare for Dec 4 deadline
+- [x] 12.4 Prepare for Dec 4 deadline
   - Review all tasks marked complete
   - Verify test suite passes (npm test)
   - Verify build succeeds (npm run build)

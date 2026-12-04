@@ -23,29 +23,32 @@ export const SeanceLog: React.FC<SeanceLogProps> = ({
 
   useEffect(() => {
     // Auto-scroll to latest event
-    if (!isReplaying && logsEndRef.current) {
-      logsEndRef.current.scrollIntoView({ behavior: 'smooth' });
+    if (!isReplaying && logsEndRef.current && typeof logsEndRef.current.scrollIntoView === 'function') {
+      logsEndRef.current.scrollIntoView({
+        behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
     }
   }, [events, isReplaying]);
 
   const renderEvent = (event: any, index: number) => {
+    const agentName = String(event.payload?.agentId ?? 'unknown');
     const isCurrentReplay = isReplaying && index === currentReplayIndex;
 
     switch (event.type) {
       case 'agent-thinking':
         return (
           <div key={index} className={`log-entry thinking ${isCurrentReplay ? 'current-replay' : ''}`}>
-            <span className="event-icon">🤔</span>
-            <span>Agent {event.payload.agentId} is thinking…</span>
+            <span className="event-icon" aria-hidden="true">🤔</span>
+            <span>Agent {agentName} is thinking…</span>
           </div>
         );
 
       case 'agent-message':
         return (
           <div key={index} className={`log-entry message ${isCurrentReplay ? 'current-replay' : ''}`}>
-            <span className="event-icon">💬</span>
+            <span className="event-icon" aria-hidden="true">💬</span>
             <div className="message-content">
-              <strong>{event.payload.agentId}:</strong>
+              <strong>Agent {agentName}:</strong>
               <p>{event.payload.content}</p>
             </div>
           </div>
@@ -54,22 +57,24 @@ export const SeanceLog: React.FC<SeanceLogProps> = ({
       case 'vote-cast':
         return (
           <div key={index} className={`log-entry vote ${isCurrentReplay ? 'current-replay' : ''}`}>
-            <span className="event-icon">🗳️</span>
+            <span className="event-icon" aria-hidden="true">🗳️</span>
             <span>
-              {event.payload.agentId} votes: <strong>{event.payload.vote}</strong>
+              Agent {agentName} votes: <strong>{event.payload.vote}</strong>
             </span>
           </div>
         );
 
       case 'vote-result':
         const decision = event.payload.decision;
+        const voteList: { decision?: string }[] = Array.isArray(event.payload.votes) ? event.payload.votes : [];
+        const approveCount = voteList.filter((v) => v.decision === 'approve').length;
+        const rejectCount = voteList.filter((v) => v.decision === 'reject').length;
         const decisionIcon = decision === 'approved' ? '✅' : '❌';
         return (
           <div key={index} className={`log-entry result ${isCurrentReplay ? 'current-replay' : ''}`}>
-            <span className="event-icon">{decisionIcon}</span>
+            <span className="event-icon" aria-hidden="true">{decisionIcon}</span>
             <span>
-              Vote result: <strong>{decision}</strong> ({event.payload.votes?.approve || 0} approve,{' '}
-              {event.payload.votes?.reject || 0} reject)
+              Vote result: <strong>{decision}</strong> ({approveCount} approve, {rejectCount} reject)
             </span>
           </div>
         );
@@ -77,7 +82,7 @@ export const SeanceLog: React.FC<SeanceLogProps> = ({
       case 'error':
         return (
           <div key={index} className={`log-entry error ${isCurrentReplay ? 'current-replay' : ''}`}>
-            <span className="event-icon">⚠️</span>
+            <span className="event-icon" aria-hidden="true">⚠️</span>
             <span>Error: {event.payload?.message || event.message}</span>
           </div>
         );
@@ -86,7 +91,7 @@ export const SeanceLog: React.FC<SeanceLogProps> = ({
         const ghostStatus = event.data.hasGhost ? '👻 Still haunted' : '✨ Exorcised!';
         return (
           <div key={index} className={`log-entry done ${isCurrentReplay ? 'current-replay' : ''}`}>
-            <span className="event-icon">🎉</span>
+            <span className="event-icon" aria-hidden="true">🎉</span>
             <span>Exorcism complete: {ghostStatus}</span>
           </div>
         );
@@ -102,7 +107,7 @@ export const SeanceLog: React.FC<SeanceLogProps> = ({
 
   if (!isActive && events.length === 0) {
     return (
-      <div className="seance-log empty">
+      <div className="seance-log empty" role="status">
         <p>Waiting for exorcism...</p>
       </div>
     );
@@ -110,7 +115,7 @@ export const SeanceLog: React.FC<SeanceLogProps> = ({
 
   return (
     <div className="seance-log">
-      <div className="log-container">
+      <div className="log-container" role="log" aria-live="polite" aria-label="Séance log">
         {events.map((event, index) => renderEvent(event, index))}
         <div ref={logsEndRef} />
       </div>

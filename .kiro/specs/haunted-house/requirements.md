@@ -116,7 +116,7 @@ The Haunted House app is a hackathon demo built on the Coven framework. It prese
 7. WHEN the Mansion_Map receives an SSE event of type `vote-cast` or `vote-result`, THE Mansion_Map SHALL append the vote details to the Séance_Log panel.
 8. WHEN the Mansion_Map receives a `done` SSE event, THE Mansion_Map SHALL close the EventSource connection and update the Room card to reflect the `hasGhost` value from the event's `data:` payload.
 9. IF the SSE connection is closed by the client before the exorcism completes, THEN THE Scanner_Server SHALL continue the exorcism to completion and store the event log without streaming further events.
-10. IF a client connects to `GET /exorcise/:filename/events` when no exorcism is currently active for that filename, THEN THE Scanner_Server SHALL reject the connection with an error response indicating no active exorcism exists for that filename.
+10. WHEN a client connects to `GET /exorcise/:filename/events` for a valid filename, THE Scanner_Server SHALL accept the connection even if no exorcism is currently active for that filename (the client opens the stream before issuing the POST, because the server runs the workflow inside the POST request). THE Scanner_Server SHALL NOT return 404 for the "no active exorcism" case; it MAY still reject unknown filenames.
 11. WHEN a client connects to `GET /exorcise/:filename/events` while an exorcism is already in progress for that filename, THE Scanner_Server SHALL begin streaming only events emitted after the connection is established, with no replay of prior events.
 
 ---

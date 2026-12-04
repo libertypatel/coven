@@ -12,6 +12,8 @@ interface RoomCardProps {
   onGhostClick: (filename: string) => void;
   hasReplayLog: boolean;
   onReplayClick?: (filename: string) => void;
+  /** True while an exorcism is running for this room. */
+  isExorcising?: boolean;
 }
 
 export const RoomCard: React.FC<RoomCardProps> = ({
@@ -20,23 +22,32 @@ export const RoomCard: React.FC<RoomCardProps> = ({
   onGhostClick,
   hasReplayLog,
   onReplayClick,
+  isExorcising = false,
 }) => {
+  // Brightness is applied to the background layer only (via ::before in CSS),
+  // so text stays at full brightness and readable (Requirements 3.2, 3.6).
   const style = {
-    filter: `brightness(${brightnessPct}%)`,
-  };
+    '--room-brightness': `${brightnessPct}%`,
+  } as React.CSSProperties;
 
   return (
     <div className="room-card" style={style}>
       <div className="room-card-header">
-        <h3 className="room-filename">{room.filename}</h3>
+        <h2 className="room-filename">{room.filename}</h2>
         {room.hasGhost && (
           <button
-            className="ghost-button"
-            onClick={() => onGhostClick(room.filename)}
-            title="Exorcise this ghost"
-            aria-label={`Exorcise ${room.filename}`}
+            className={`ghost-button${isExorcising ? ' exorcising' : ''}`}
+            onClick={() => {
+              if (!isExorcising) onGhostClick(room.filename);
+            }}
+            disabled={isExorcising}
+            aria-busy={isExorcising}
+            title={isExorcising ? 'Exorcism in progress…' : 'Exorcise this ghost'}
+            aria-label={
+              isExorcising ? `Exorcising ${room.filename}` : `Exorcise ${room.filename}`
+            }
           >
-            👻
+            {isExorcising ? '⏳' : '👻'}
           </button>
         )}
       </div>
@@ -54,7 +65,11 @@ export const RoomCard: React.FC<RoomCardProps> = ({
         <div className="room-card-footer">
           <button
             className="replay-button"
-            onClick={() => onReplayClick?.(room.filename)}
+            onClick={() => {
+              if (!isExorcising) onReplayClick?.(room.filename);
+            }}
+            disabled={isExorcising}
+            title={isExorcising ? 'Exorcism in progress…' : undefined}
             aria-label={`Replay exorcism for ${room.filename}`}
           >
             Replay

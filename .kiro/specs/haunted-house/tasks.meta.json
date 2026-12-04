@@ -164,6 +164,21 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796262649735
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796336128448
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796336134868
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796336879740
       }
     ],
     "3.4 Integrate Vitest JSON parser": [
@@ -171,6 +186,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260885373
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796336885909
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796337840705
       }
     ],
     "3.5 Implement ghost mapping (hasGhost field)": [
@@ -178,6 +203,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260885518
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796336886585
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796337840555
       }
     ],
     "3.6 Add error handling to GET /rooms": [
@@ -185,6 +220,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260885681
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796336887096
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796337840881
       }
     ],
     "4.1 Implement LLM provider selection logic": [
@@ -197,6 +242,21 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796262650388
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796336131822
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796336135576
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796336880154
       }
     ],
     "4.2 Create MockProvider response scripts": [
@@ -204,6 +264,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260886423
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796336887883
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796337841056
       }
     ],
     "4.3 Integrate MockProvider into Coven initialization": [
@@ -211,6 +281,26 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260886544
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796336888054
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796338221025
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796338223225
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796338262878
       }
     ],
     "5.1 Implement POST /exorcise/:filename endpoint (skeleton)": [
@@ -218,6 +308,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260886660
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339297709
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339401778
       }
     ],
     "5.2 Implement Coven instance creation": [
@@ -225,6 +325,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260886798
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339405888
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339505662
       }
     ],
     "5.3 Implement Coven.run() orchestration": [
@@ -232,6 +342,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260886939
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339514193
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339619340
       }
     ],
     "5.4 Implement Temp_Copy creation and testing": [
@@ -239,6 +359,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260887059
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339515677
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339619995
       }
     ],
     "5.5 Implement Coven.vote() and file overwrite logic": [
@@ -246,6 +376,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260887187
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339629281
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339723259
       }
     ],
     "5.6 Wire exorcism workflow into POST /exorcise/:filename": [
@@ -253,6 +393,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260887310
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339728211
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339907500
       }
     ],
     "6.1 Implement SSE connection management": [
@@ -260,6 +410,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260887441
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339515280
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339620501
       }
     ],
     "6.2 Implement GET /exorcise/:filename/events SSE endpoint": [
@@ -267,6 +427,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260887585
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339630017
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339724357
       }
     ],
     "6.3 Connect Coven events to SSE broadcast": [
@@ -274,6 +444,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260887728
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796340089389
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796340371127
       }
     ],
     "6.4 Implement done signal with final hasGhost": [
@@ -281,6 +461,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260887872
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796340378428
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796340542649
       }
     ],
     "6.5 Add SSE connection error handling": [
@@ -288,6 +478,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260888138
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796340548070
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796341241862
       }
     ],
     "7.1 Implement replay log storage": [
@@ -295,6 +495,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260888602
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339514583
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339620919
       }
     ],
     "7.2 Integrate log storage into exorcism workflow": [
@@ -302,6 +512,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260889007
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339911715
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796340028567
       }
     ],
     "7.3 Implement GET /exorcise/:filename/log endpoint": [
@@ -309,6 +529,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260889207
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796340033407
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796340082335
       }
     ],
     "8.1 Create React component structure": [
@@ -321,6 +551,21 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796262650231
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796336129015
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796336136418
+      },
+      {
+        "executionId": "e83dde05-0cdf-4653-b9b2-4332a601b726",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796336880792
       }
     ],
     "8.2 Implement useRooms hook and GET /rooms integration": [
@@ -328,6 +573,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260889496
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796338270274
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796338716937
       }
     ],
     "8.3 Implement complexity-based brightness scaling": [
@@ -335,6 +590,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260889637
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796338719816
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796338762774
       }
     ],
     "8.4 Implement RoomCard component with ghost indicator": [
@@ -342,6 +607,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260889784
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796338765274
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339121289
       }
     ],
     "8.5 Implement MansionGrid component": [
@@ -349,6 +624,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260889901
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339124752
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796339290959
       }
     ],
     "9.1 Implement RoomCard click handler for exorcism": [
@@ -356,6 +641,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260890676
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796340089850
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796340370123
       }
     ],
     "9.2 Implement SSE event listener": [
@@ -363,6 +658,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260891103
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796340377499
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796340541780
       }
     ],
     "9.3 Implement SeanceLog component for real-time display": [
@@ -370,6 +675,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260891402
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796340547864
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796340985249
       }
     ],
     "9.4 Implement done signal handling": [
@@ -377,6 +692,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260891738
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796341242876
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796341828924
       }
     ],
     "9.5 Add error handling for exorcism failures": [
@@ -384,6 +709,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260892163
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796341829990
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796341949829
       }
     ],
     "10.1 Add replay button to RoomCard": [
@@ -391,6 +726,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260892424
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796341954268
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796342183204
       }
     ],
     "10.2 Implement replay fetching and display": [
@@ -398,6 +743,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260892577
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796342183632
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796342364890
       }
     ],
     "10.3 Implement replay controls (Next button)": [
@@ -405,6 +760,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260892706
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796342366429
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796342718228
       }
     ],
     "10.4 Wire replay into Mansion Map": [
@@ -412,6 +777,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260892835
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796342719115
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796343002046
       }
     ],
     "11.1 Test full exorcism workflow with MockProvider (no API key)": [
@@ -419,6 +794,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260893025
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796343010174
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796352283970
       }
     ],
     "11.2 Test reset script functionality": [
@@ -426,6 +811,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260893542
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796352290425
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796352856797
       }
     ],
     "11.3 Test server error scenarios": [
@@ -433,6 +828,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260893755
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796352858016
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796353148920
       }
     ],
     "11.4 Test frontend error display": [
@@ -440,6 +845,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260894011
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796343010775
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796352283217
       }
     ],
     "11.5 Verify accessibility & contrast": [
@@ -447,6 +862,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260894335
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796352289728
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796352857595
       }
     ],
     "12.1 End-to-end demo walkthrough": [
@@ -454,6 +879,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260894459
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796357233798
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796360474579
       }
     ],
     "12.2 Verify startup logging and configuration": [
@@ -461,6 +896,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260895424
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796353168600
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796355453620
       }
     ],
     "12.3 Clean up temporary files and debug logs": [
@@ -468,6 +913,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260895695
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796355454615
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796357232784
       }
     ],
     "12.4 Prepare for Dec 4 deadline": [
@@ -475,6 +930,16 @@
         "executionId": "6ff8a196-f54d-435d-a931-239a371d3452",
         "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
         "timestamp": 1796260896271
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796360475492
+      },
+      {
+        "executionId": "f2ce104d-79bb-47c1-8555-158c856b62a3",
+        "chatSessionId": "sess_b8f3a7d6-2f77-4883-aa79-f86e143a03e3",
+        "timestamp": 1796363095108
       }
     ]
   }

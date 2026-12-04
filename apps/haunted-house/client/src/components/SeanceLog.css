@@ -1,0 +1,91 @@
+.seance-log {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  border-left: 2px solid #4a4a6a;
+}
+
+.seance-log.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a8a8c8;
+  font-style: italic;
+  font-size: 14px;
+}
+
+.log-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.log-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d8d8f0;
+}
+
+.log-entry.current-replay {
+  border-color: rgba(157, 78, 221, 0.6);
+  background: rgba(157, 78, 221, 0.12);
+}
+
+.log-entry.thinking {
+  color: #9898b8;
+  font-style: italic;
+}
+
+.log-entry.message .message-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.log-entry.message strong {
+  color: #c0c0ff;
+}
+
+.log-entry.message p {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.log-entry.vote {
+  color: #c0d8ff;
+}
+
+.log-entry.result {
+  font-weight: 600;
+}
+
+.log-entry.error {
+  color: #ff8080;
+  background: rgba(255, 80, 80, 0.08);
+  border-color: rgba(255, 80, 80, 0.3);
+}
+
+.log-entry.done {
+  color: #80ff80;
+  background: rgba(80, 255, 80, 0.08);
+  border-color: rgba(80, 255, 80, 0.3);
+  font-weight: 600;
+}
+
+.event-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  line-height: 1.5;
+}

@@ -15,7 +15,7 @@ export interface CovenEvent {
   payload: Record<string, unknown>;
 }
 
-const BASE_URL = process.env.REACT_APP_SERVER_URL || 'http://localhost:3001';
+const BASE_URL = (import.meta as any).env?.VITE_SCANNER_URL || 'http://localhost:3001';
 
 /**
  * Fetch the list of rooms from the scanner server
@@ -48,9 +48,14 @@ export function subscribeToExorcismEvents(
   filename: string,
   onEvent: (event: CovenEvent | { type: 'done'; data: { hasGhost: boolean } }) => void,
   onError: (error: Error) => void,
-  onComplete: () => void
+  onComplete: () => void,
+  onOpen?: () => void
 ): () => void {
   const eventSource = new EventSource(`${BASE_URL}/exorcise/${filename}/events`);
+
+  if (onOpen) {
+    eventSource.addEventListener('open', () => onOpen());
+  }
 
   eventSource.addEventListener('message', (e) => {
     try {

@@ -5,6 +5,7 @@
 import React, { useMemo } from 'react';
 import { Room } from '../api/scanner-server';
 import { RoomCard } from './RoomCard';
+import { calculateBrightness } from './brightness';
 import './MansionGrid.css';
 
 interface MansionGridProps {
@@ -12,6 +13,7 @@ interface MansionGridProps {
   loading: boolean;
   error: Error | null;
   replayLogs: Set<string>;
+  exorcising?: Set<string>;
   onGhostClick: (filename: string) => void;
   onReplayClick: (filename: string) => void;
 }
@@ -21,32 +23,20 @@ export const MansionGrid: React.FC<MansionGridProps> = ({
   loading,
   error,
   replayLogs,
+  exorcising,
   onGhostClick,
   onReplayClick,
 }) => {
-  const complexityScores = useMemo(
-    () => rooms.map((room) => room.complexityScore),
-    [rooms]
-  );
-
-  const minComplexity = Math.min(...complexityScores);
-  const maxComplexity = Math.max(...complexityScores);
-
-  const calculateBrightness = (score: number): number => {
-    if (minComplexity === maxComplexity) {
-      return 100; // All rooms equally bright
-    }
-
-    // Linear interpolation: minComplexity -> 100%, maxComplexity -> 10%
-    const range = maxComplexity - minComplexity;
-    const normalized = (score - minComplexity) / range;
-    return 100 - normalized * 90; // 100% at min, 10% at max
-  };
+  const { minComplexity, maxComplexity } = useMemo(() => {
+    if (rooms.length === 0) return { minComplexity: 0, maxComplexity: 0 };
+    const scores = rooms.map((room) => room.complexityScore);
+    return { minComplexity: Math.min(...scores), maxComplexity: Math.max(...scores) };
+  }, [rooms]);
 
   if (loading) {
     return (
-      <div className="mansion-grid loading-state">
-        <div className="loading-spinner" />
+      <div className="mansion-grid loading-state" role="status">
+        <div className="loading-spinner" aria-hidden="true" />
         <p>Loading mansion rooms...</p>
       </div>
     );
@@ -55,7 +45,15 @@ export const MansionGrid: React.FC<MansionGridProps> = ({
   if (error) {
     return (
       <div className="mansion-grid error-state">
-        <p className="error-message">Failed to load rooms: {error.message}</p>
+        <p className="error-message" role="alert">Failed to load rooms: {error.message}</p>
+      </div>
+    );
+  }
+
+  if (rooms.length === 0) {
+    return (
+      <div className="mansion-grid empty-state">
+        <p>No rooms found in the mansion.</p>
       </div>
     );
   }
@@ -66,10 +64,11 @@ export const MansionGrid: React.FC<MansionGridProps> = ({
         <RoomCard
           key={room.filename}
           room={room}
-          brightnessPct={calculateBrightness(room.complexityScore)}
+          brightnessPct={calculateBrightness(room.complexityScore, minComplexity, maxComplexity)}
           onGhostClick={onGhostClick}
           hasReplayLog={replayLogs.has(room.filename)}
           onReplayClick={onReplayClick}
+          isExorcising={exorcising?.has(room.filename) ?? false}
         />
       ))}
     </div>

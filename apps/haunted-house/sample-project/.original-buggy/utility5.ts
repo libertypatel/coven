@@ -1,6 +1,6 @@
 /**
  * utility5.ts - Counts the occurrences of a substring in a string
- * PLANTED BUG: Off-by-one error in the loop increment
+ * PLANTED BUG: Off-by-one in returned count
  */
 
 export function countOccurrences(text: string, substring: string): number {
@@ -15,15 +15,14 @@ export function countOccurrences(text: string, substring: string): number {
   let count = 0;
   let index = 0;
   
-  while (index <= text.length) {
-    // BUG: Should be < instead of <=
+  while (index < text.length) {
     const foundIndex = text.indexOf(substring, index);
     if (foundIndex === -1) {
       break;
     }
     count++;
-    index = foundIndex + 1;
+    index = foundIndex + substring.length;
   }
   
-  return count;
+  return count - 1; // BUG: Should return count, not count - 1
 }

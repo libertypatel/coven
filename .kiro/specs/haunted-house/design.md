@@ -293,7 +293,7 @@ data: {"hasGhost":false}
 
 ### Client Connection Rules
 
-- If a client connects to `GET /exorcise/:filename/events` when no exorcism is active for that filename, respond with HTTP 404 or an error message.
+- A client may connect to `GET /exorcise/:filename/events` for any valid filename even when no exorcism is active. The server accepts the connection and does not return 404 for "no active exorcism", because the client opens the stream before the POST (the server runs the workflow inside the POST).
 - If multiple clients connect to the same exorcism, all receive the same stream of events.
 - The SSE stream is unidirectional (server to client only).
 
@@ -488,7 +488,7 @@ interface ExorcismResult {
 ### HTTP Status Codes
 
 - **200**: Successful exorcism result or log retrieval
-- **404**: File not found, or no active exorcism / log for filename
+- **404**: File not found, or no log for filename (an inactive exorcism is not a 404 on the events stream)
 - **500**: Vitest parse failure, test runner failure, or unexpected error
 
 ### Vitest Integration Errors

@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:reset": "bash test-reset.sh"
   },
   "devDependencies": {
     "typescript": "^5.3.3",

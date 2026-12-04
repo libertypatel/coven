@@ -2,6 +2,13 @@
   "name": "haunted-house",
   "version": "1.0.0",
   "dependencies": {
-    "@coven/coven": "*"
+    "@coven/coven": "*",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/supertest": "^7.2.1",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "supertest": "^7.3.2"
   }
 }

@@ -1,30 +1,24 @@
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import { LLMProvider, MockProvider, type ChatProvider } from '@coven/coven';
+import { fileURLToPath } from 'url';
+import type { ChatProvider } from '@coven/coven';
 import roomsRouter from './src/routes/rooms.js';
+import exorciseRouter from './src/routes/exorcise.js';
+import { initializeLLMProvider } from './src/lib/llm-provider.js';
 
 // Load environment variables from .env file
-dotenv.config();
+// Looks in the current directory first, then in apps/haunted-house/.env
+// (dotenv never overrides variables that are already set).
+dotenv.config({ quiet: true });
+dotenv.config({ path: fileURLToPath(new URL('../.env', import.meta.url)), quiet: true });
 
 // Initialize Express app
 const app = express();
 
-// Determine which LLM provider to use based on environment variable
-const LLM_API_KEY = process.env.LLM_API_KEY;
-let providerName = 'MockProvider';
-let provider: ChatProvider;
-
-if (LLM_API_KEY) {
-  // Use LLMProvider when API key is available
-  // LLMProvider reads configuration from environment variables
-  providerName = 'LLMProvider';
-  provider = new LLMProvider();
-} else {
-  // Use MockProvider when API key is not set
-  // Initialize with empty array (responses will be added per-exorcism)
-  provider = new MockProvider([]);
-}
+// Select the LLM provider (LLMProvider if LLM_API_KEY is set, else MockProvider)
+// register it as the singleton used by the exorcism workflow, and log the choice once.
+const provider: ChatProvider = initializeLLMProvider();
 
 // Configure CORS middleware
 app.use(
@@ -55,6 +49,9 @@ app.get('/health', (req: Request, res: Response) => {
 // Rooms endpoint
 app.use('/rooms', roomsRouter);
 
+// Exorcise endpoint
+app.use('/exorcise', exorciseRouter);
+
 // 404 handler for undefined routes
 app.use((req: Request, res: Response) => {
   res.status(404).json({ error: 'Not found' });
@@ -69,19 +66,9 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
 // Determine port from environment or use default
 const PORT = parseInt(process.env.SCANNER_PORT || '3001', 10);
 
-// Start server and log startup information
+// Start server. The provider selection is logged once by initializeLLMProvider().
 app.listen(PORT, () => {
-  console.log(`\n✨ Scanner Server started on port ${PORT}`);
-  console.log(`📡 Using ${providerName} for LLM calls`);
-  
-  if (providerName === 'MockProvider') {
-    console.log('💀 Running in demo mode without LLM API key\n');
-  } else {
-    const baseUrl = process.env.LLM_BASE_URL || 'https://api.openai.com/v1';
-    const model = process.env.LLM_MODEL || 'gpt-4';
-    console.log(`🤖 LLM Base URL: ${baseUrl}`);
-    console.log(`📦 LLM Model: ${model}\n`);
-  }
+  console.log(`Scanner Server started on port ${PORT}`);
 });
 
 export default app;

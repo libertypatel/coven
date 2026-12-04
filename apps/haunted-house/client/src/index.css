@@ -53,3 +53,25 @@ main {
   overflow: auto;
   padding: 2rem;
 }
+
+/* Keyboard focus must be visible on every interactive element. */
+button:focus-visible {
+  outline: 2px solid #ffd479;
+  outline-offset: 2px;
+}
+
+/* Honor the OS "reduce motion" setting: no spinning, pulsing, or movement. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .room-card:hover,
+  .ghost-button:hover,
+  .ghost-button:active {
+    transform: none;
+  }
+}
